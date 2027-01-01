@@ -2,7 +2,7 @@
 // Pages: network first (updates show at once), cached copy when offline.
 // Static files: cache first. Supabase calls are never cached here.
 // Bump CACHE_NAME to make every device drop its old cache.
-var CACHE_NAME = 'portal-v1';
+var CACHE_NAME = 'portal-v2';
 var ASSETS = ['./', 'index.html', 'config.js', 'manifest.json', 'icon-192.png', 'icon-512.png',
   'MadaniArabic-Regular.woff2', 'MadaniArabic-Bold.woff2'];
 
