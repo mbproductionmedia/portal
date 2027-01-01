@@ -2,7 +2,7 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -18,10 +18,11 @@
 :root{--bg:#1e1e1e;--card:#262626;--card2:#2e2e2e;--border:#3a3a3a;--text:#e8e8e8;--muted:#9a9a9a;--accent:#1D9E75;--accent-bg:#0d2e22;
 --amber:#c98a2a;--amber-bg:#2b2010;--red:#e05555;--red-bg:#2e1515;--blue:#4c9be8;--blue-bg:#14233a;--purple:#9d8fe8;--r:14px}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;background:var(--bg);color:var(--text);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Madani,Roboto,sans-serif}
+html,body{margin:0;touch-action:pan-x pan-y;-webkit-text-size-adjust:100%;text-size-adjust:100%;overflow-x:hidden;background:var(--bg);color:var(--text);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Madani,Roboto,sans-serif}
 html[dir=rtl] body{font-family:Madani,-apple-system,"Segoe UI",sans-serif}
 a{color:inherit;text-decoration:none}
 button,input,select,textarea{font:inherit;color:inherit}
+input,select,textarea{font-size:16px!important}
 button{cursor:pointer}
 .hidden{display:none!important}
 header.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:10px;padding:calc(env(safe-area-inset-top) + 10px) 14px 10px;background:rgba(30,30,30,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--border)}
@@ -154,7 +155,7 @@ details summary{cursor:pointer;color:var(--muted);font-size:13px;padding:6px 0}
 <script src="config.js"></script>
 <script>
 'use strict';
-var VERSION = 'v0.2';
+var VERSION = 'v0.3';
 var CFG = window.PORTAL_CONFIG || {};
 var SUPA = String(CFG.url || '').replace(/\/+$/, '');
 var KEY = CFG.anonKey || '';
@@ -474,6 +475,14 @@ function route() {
   showHome();
 }
 window.addEventListener('hashchange', route);
+['gesturestart', 'gesturechange', 'gestureend'].forEach(function (ev) { document.addEventListener(ev, function (e) { e.preventDefault(); }, { passive: false }); });
+document.addEventListener('touchmove', function (e) { if (e.touches && e.touches.length > 1) e.preventDefault(); }, { passive: false });
+var lastTouchEnd = 0;
+document.addEventListener('touchend', function (e) {
+  var now = Date.now();
+  if (now - lastTouchEnd < 300 && !e.target.closest('input,textarea,select,video')) e.preventDefault();
+  lastTouchEnd = now;
+}, { passive: false });
 document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && sheetOpen()) closeSheet(); });
 function monthHref(cid, m) { return isAdmin() ? '#c/' + cid + '/' + m : '#m/' + m; }
 function brandHref(cid) { return isAdmin() ? '#brand/' + cid : '#brand'; }
