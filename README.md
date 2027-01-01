@@ -21,10 +21,12 @@ A PWA where Mo shares each client's monthly social media plan. Clients view post
 9. **Authentication > URL Configuration:** set Site URL to `https://mbproductionmedia.github.io/portal/` so invite and reset emails open the app.
 10. Open `https://mbproductionmedia.github.io/portal/` and sign in.
 
-## Inviting a client
-1. Supabase > Authentication > Users > **Invite user**, with their email.
-2. They open the email, choose a password, and see "waiting for approval".
-3. In the app go to **Users**, pick their client, and tap Save. That's your approval.
+## Adding people
+1. In the app go to **Users**. Beside the client, tap **Create link**, then **WhatsApp** or **Copy link**. One link works for all their employees.
+2. They sign up with their name, email and their own password, and see "waiting for approval".
+3. They appear at the top of **Users**. Tap **Approve** or **Decline**.
+- Forgotten password: tap **Reset link** beside the person and send it to them. It works once, for 24 hours.
+- Keep "Allow new users to sign up" OFF in Supabase. Join links work without it.
 
 ## Monthly routine
 - Open the client > **+ New month** > **Create plan**. Weeks are built from the client's posting days.

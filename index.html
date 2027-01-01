@@ -229,6 +229,9 @@ details summary{cursor:pointer;color:var(--muted);font-size:15px;padding:6px 0}
 .empty{color:var(--muted);text-align:center;padding:24px 16px}
 .ulist .urow{border-bottom:1px solid var(--line);padding:12px 0}
 .ulist .urow:last-child{border:none}
+.req{border-inline-start:4px solid var(--primary)}.req b{font-size:18px;font-weight:300}
+.jl{padding:12px 0;border-bottom:1px solid var(--line)}.jl:last-child{border:0;padding-bottom:0}.jl b{display:block;margin-bottom:8px}
+.linkbox{background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:10px 12px;margin:12px 0;font-size:13px;overflow-wrap:anywhere;user-select:all;-webkit-user-select:all}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 @media (min-width:768px){.card{padding:24px}.btn,.iconbtn,input:not([type=checkbox]):not([type=color]),select{min-height:40px}}
 @media (max-width:420px){header.top{gap:8px}.iconbtn{min-width:44px;height:44px}.btn{font-size:15px}.day{padding:8px 10px 8px 6px;gap:6px}html[dir=rtl] .day{padding:8px 6px 8px 10px}.dlabel{width:46px}.post .thw{width:76px;height:95px}}
@@ -241,7 +244,7 @@ details summary{cursor:pointer;color:var(--muted);font-size:15px;padding:6px 0}
 <script src="config.js"></script>
 <script>
 'use strict';
-var VERSION = 'v0.4';
+var VERSION = 'v0.5';
 var CFG = window.PORTAL_CONFIG || {};
 var SUPA = String(CFG.url || '').replace(/\/+$/, '');
 var KEY = CFG.anonKey || '';
@@ -254,7 +257,7 @@ var WEEK_COLORS = ['#1D9E75', '#4c9be8', '#c98a2a', '#9d8fe8', '#e0558f', '#5bc0
 var L = {
   en: {
     appName: 'MBPro Content Portal', signIn: 'Sign in', email: 'Email', password: 'Password', forgot: 'Forgot password?',
-    resetSent: 'If that email has an account, a reset link is on its way.', setPassword: 'Choose your password', newPassword: 'New password (at least 8 characters)',
+    resetSent: 'If an email does not arrive, ask MB Production for a reset link.', setPassword: 'Choose your password', newPassword: 'New password (at least 8 characters)',
     save: 'Save', saved: 'Saved', logout: 'Log out', synced: 'Synced', offline: 'Offline', offlineWrite: 'You are offline. Connect to make changes.',
     clients: 'Clients', inbox: 'Review inbox', users: 'Users', addClient: 'Add client', home: 'Home',
     waitingApproval: 'Your account is waiting for approval', waitingApprovalText: 'MB Production will give you access shortly.',
@@ -271,7 +274,14 @@ var L = {
     deletePost: 'Delete post', confirmDelete: 'Tap again to delete', del: 'Delete', cancel: 'Cancel', close: 'Close', preview: 'Preview',
     pasteHere: 'Paste the plan table here (Date | Day | Week | Project | Post). Day off rows are skipped.', postsFound: 'posts found', create: 'Create',
     copied: 'Copied', changesBanner: '{n} posts need changes', role: 'Role', name: 'Name', client: 'Client',
-    usersHint: 'To add someone: Supabase > Authentication > Users > Invite user. They appear here after they open the invite. Give them a client to approve their access.',
+    usersHint: 'Send a client their join link. Each employee signs up on their own and appears here for you to approve.',
+    joinTitle: 'Join {c}', joinIntro: 'Create your own login. MB Production will approve it.', joinBtn: 'Sign up', fullName: 'Your name', choosePw: 'Choose a password (8 characters or more)',
+    joinReq: 'Waiting for your approval', approveBtn: 'Approve', declineBtn: 'Decline', sureDecline: 'Tap again to decline', wantsJoin: 'wants to join {c}', approvedToast: 'Approved', declinedToast: 'Declined',
+    joinLinks: 'Join links', joinLinksHint: 'One link works for everyone at that client. Nobody sees anything until you approve them.', makeLink: 'Create link', copyLink: 'Copy link', whatsapp: 'WhatsApp', linkOff: 'Switch off', linkOn: 'Switch on', linkNew: 'New link', sureNew: 'Tap again: the old link stops', isOff: 'Switched off',
+    people: 'People', resetLink: 'Reset link', resetTitle: 'Password reset link', resetFor: 'Send this to {n}. It works once, for 24 hours.', resetPw: 'Choose a new password',
+    joinMsg: 'Hello, this is your link to join {c} on the MB Production content portal:', resetMsg: 'Hello, use this link to choose a new password for the MB Production content portal. It works once, for 24 hours:',
+    signedInAs: 'You are already signed in', signedInText: 'To use this link, log out first.', openPortal: 'Open the portal', haveLogin: 'I already have a login',
+    err_bad_link: 'This link does not work any more. Ask MB Production for a new one.', err_bad_reset: 'This link was already used or is too old. Ask MB Production for a new one.', err_email_exists: 'This email already has a login. Sign in instead, or ask MB Production for a reset link.', err_weak_password: 'Choose a stronger password, 8 characters or more.', err_same_password: 'Choose a password you have not used here before.', err_too_many: 'Too many people are waiting right now. Please tell MB Production.', err_missing: 'Please fill in your name and email.', err_not_allowed: 'This is not allowed.', err_server: 'Something went wrong. Please try again.',
     contact: 'Contact', postingDays: 'Posting days', typeColors: 'Content type colours', logo: 'Logo', clientColor: 'Client colour', uploadLogo: 'Upload logo',
     brandColors: 'Brand colours (hex codes, separated by commas)', fonts: 'Fonts', tone: 'Tone of voice', brandNotes: 'Notes', noBrand: 'Brand kit not added yet.',
     uploading: 'Uploading', changesTitle: 'Changes requested', recentFeedback: 'Recent feedback from clients', nothing: 'All clear. Nothing waiting.',
@@ -286,7 +296,7 @@ var L = {
   },
   ar: {
     appName: 'بوابة محتوى MBPro', signIn: 'تسجيل الدخول', email: 'البريد الإلكتروني', password: 'كلمة المرور', forgot: 'نسيت كلمة المرور؟',
-    resetSent: 'إذا كان البريد مسجلاً، سيصلك رابط إعادة التعيين.', setPassword: 'اختر كلمة المرور', newPassword: 'كلمة مرور جديدة (٨ أحرف على الأقل)',
+    resetSent: 'إذا لم تصلك رسالة، اطلب رابط كلمة مرور جديدة من MB Production.', setPassword: 'اختر كلمة المرور', newPassword: 'كلمة مرور جديدة (٨ أحرف على الأقل)',
     save: 'حفظ', saved: 'تم الحفظ', logout: 'تسجيل الخروج', synced: 'متزامن', offline: 'غير متصل', offlineWrite: 'أنت غير متصل. اتصل بالإنترنت لإجراء التغييرات.',
     clients: 'العملاء', inbox: 'صندوق المراجعة', users: 'المستخدمون', addClient: 'إضافة عميل', home: 'الرئيسية',
     waitingApproval: 'حسابك بانتظار الموافقة', waitingApprovalText: 'ستمنحك MB Production الصلاحية قريباً.',
@@ -303,7 +313,14 @@ var L = {
     deletePost: 'حذف المنشور', confirmDelete: 'اضغط مرة أخرى للحذف', del: 'حذف', cancel: 'إلغاء', close: 'إغلاق', preview: 'معاينة',
     pasteHere: 'الصق جدول الخطة هنا (التاريخ | اليوم | الأسبوع | المشروع | المنشور).', postsFound: 'منشورات', create: 'إنشاء',
     copied: 'تم النسخ', changesBanner: '{n} منشورات تحتاج تعديل', role: 'الدور', name: 'الاسم', client: 'العميل',
-    usersHint: 'لإضافة شخص: Supabase > Authentication > Users > Invite user. يظهر هنا بعد فتح الدعوة. اختر له عميلاً للموافقة على دخوله.',
+    usersHint: 'أرسل للعميل رابط الانضمام. يسجل كل موظف بنفسه ثم يظهر هنا لتوافق عليه.',
+    joinTitle: 'الانضمام إلى {c}', joinIntro: 'أنشئ حسابك الخاص، وستوافق عليه MB Production.', joinBtn: 'تسجيل', fullName: 'اسمك', choosePw: 'اختر كلمة مرور (8 أحرف أو أكثر)',
+    joinReq: 'بانتظار موافقتك', approveBtn: 'موافقة', declineBtn: 'رفض', sureDecline: 'اضغط مرة أخرى للرفض', wantsJoin: 'طلب الانضمام إلى {c}', approvedToast: 'تمت الموافقة', declinedToast: 'تم الرفض',
+    joinLinks: 'روابط الانضمام', joinLinksHint: 'رابط واحد لجميع موظفي العميل. لا يرى أحد شيئاً قبل موافقتك.', makeLink: 'إنشاء رابط', copyLink: 'نسخ الرابط', whatsapp: 'واتساب', linkOff: 'إيقاف', linkOn: 'تشغيل', linkNew: 'رابط جديد', sureNew: 'اضغط مرة أخرى: سيتوقف الرابط القديم', isOff: 'متوقف',
+    people: 'الأشخاص', resetLink: 'رابط كلمة المرور', resetTitle: 'رابط كلمة مرور جديدة', resetFor: 'أرسله إلى {n}. يعمل مرة واحدة خلال 24 ساعة.', resetPw: 'اختر كلمة مرور جديدة',
+    joinMsg: 'مرحباً، هذا رابط الانضمام إلى {c} في بوابة محتوى MB Production:', resetMsg: 'مرحباً، استخدم هذا الرابط لاختيار كلمة مرور جديدة لبوابة محتوى MB Production. يعمل مرة واحدة خلال 24 ساعة:',
+    signedInAs: 'لقد سجلت الدخول بالفعل', signedInText: 'لاستخدام هذا الرابط، سجل الخروج أولاً.', openPortal: 'فتح البوابة', haveLogin: 'لدي حساب بالفعل',
+    err_bad_link: 'هذا الرابط لم يعد يعمل. اطلب رابطاً جديداً من MB Production.', err_bad_reset: 'تم استخدام هذا الرابط أو انتهت مدته. اطلب رابطاً جديداً من MB Production.', err_email_exists: 'هذا البريد لديه حساب بالفعل. سجل الدخول أو اطلب رابط كلمة مرور جديدة من MB Production.', err_weak_password: 'اختر كلمة مرور أقوى، 8 أحرف أو أكثر.', err_same_password: 'اختر كلمة مرور لم تستخدمها هنا من قبل.', err_too_many: 'عدد المنتظرين كبير حالياً. يرجى إبلاغ MB Production.', err_missing: 'يرجى كتابة الاسم والبريد الإلكتروني.', err_not_allowed: 'هذا غير مسموح.', err_server: 'حدث خطأ. حاول مرة أخرى.',
     contact: 'جهة الاتصال', postingDays: 'أيام النشر', typeColors: 'ألوان أنواع المحتوى', logo: 'الشعار', clientColor: 'لون العميل', uploadLogo: 'رفع الشعار',
     brandColors: 'ألوان العلامة (رموز hex مفصولة بفواصل)', fonts: 'الخطوط', tone: 'أسلوب الكتابة', brandNotes: 'ملاحظات', noBrand: 'لم تتم إضافة هوية العلامة بعد.',
     uploading: 'جاري الرفع', changesTitle: 'مطلوب تعديل', recentFeedback: 'آخر ملاحظات العملاء', nothing: 'لا يوجد شيء معلق.',
@@ -577,7 +594,7 @@ function route() {
   if (parts[0] === 'users') return showUsers();
   showHome();
 }
-window.addEventListener('hashchange', route);
+window.addEventListener('hashchange', function () { if (!gate()) route(); });
 ['gesturestart', 'gesturechange', 'gestureend'].forEach(function (ev) { document.addEventListener(ev, function (e) { e.preventDefault(); }, { passive: false }); });
 document.addEventListener('touchmove', function (e) { if (e.touches && e.touches.length > 1) e.preventDefault(); }, { passive: false });
 var lastTouchEnd = 0;
@@ -590,6 +607,53 @@ document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && sh
 function monthHref(cid, m) { return isAdmin() ? '#c/' + cid + '/' + m : '#m/' + m; }
 function brandHref(cid) { return isAdmin() ? '#brand/' + cid : '#brand'; }
 function clientHref(cid) { return isAdmin() ? '#c/' + cid : '#'; }
+/* ---------- join and reset links ---------- */
+function access(body, asMe) {   // the secure function: creates logins and reset links
+  var opts = { method: 'POST', headers: { apikey: KEY, 'Content-Type': 'application/json' }, body: JSON.stringify(body) }, path = '/functions/v1/portal-access';
+  var go = asMe ? authFetch(path, opts) : fetch(SUPA + path, opts).catch(function () { throw new Error(T('offline')); });
+  return track(go.then(function (r) { return r.json().catch(function () { return {}; }).then(function (d) {
+    if (r.ok) return d;
+    var k = 'err_' + d.error, m = T(k), er = new Error(m && m !== k ? m : T('err_server')); er.code = d.error; throw er;
+  }); }));
+}
+function linkUrl(kind, code) { return location.origin + location.pathname + '#' + kind + '/' + code; }
+// Opens a join or reset link. Returns true when the address is one.
+function gate() {
+  var m = /^#(join|reset)\/([a-f0-9]{20,64})$/.exec(location.hash); if (!m) return false;
+  closeSheet();
+  if (S.session || (S.session = loadSession())) {
+    S.view = m[1];
+    app.innerHTML = '<div class="login"><img src="icon-192.png" alt=""><h2>' + T('signedInAs') + '</h2><p>' + T('signedInText') + '</p><button class="btn primary" data-act="gohome">' + T('openPortal') + '</button></div>';
+  } else if (m[1] === 'join') renderJoin(m[2]); else renderReset(m[2]);
+  return true;
+}
+function clearGate() { history.replaceState(null, '', location.pathname + location.search); }
+function gatePage(title, intro, fields, button) {
+  app.innerHTML = '<div class="login"><img src="icon-192.png" alt=""><h2 dir="auto">' + esc(title) + '</h2>' + (intro ? '<p>' + esc(intro) + '</p>' : '') + (fields ? '<form data-form="' + S.view + '">' + fields +
+    '<div style="height:14px"></div><button class="btn primary" style="width:100%">' + button + '</button><div class="err" id="lerr" role="alert"></div></form>' : '') +
+    '<div class="row" style="justify-content:space-between;margin-top:14px"><button class="linkbtn" data-act="gohome">' + T('haveLogin') + '</button><button class="linkbtn" data-act="lang">' + T('lang') + '</button></div></div>';
+}
+function renderJoin(code) {
+  S.view = 'join'; app.innerHTML = '<div class="loading">…</div>';
+  access({ action: 'join_info', code: code }).then(function (d) {
+    if (S.view !== 'join') return;
+    gatePage(T('joinTitle').replace('{c}', d.client), T('joinIntro'), '<input type="hidden" name="code" value="' + esc(code) + '"><label class="f" for="jn">' + T('fullName') + '</label><input type="text" id="jn" name="name" autocomplete="name" maxlength="80" required>' +
+      '<label class="f" for="je">' + T('email') + '</label><input type="email" id="je" name="email" dir="ltr" autocomplete="username" required><label class="f" for="jp">' + T('choosePw') + '</label><input type="password" id="jp" name="password" dir="ltr" minlength="8" maxlength="72" autocomplete="new-password" required>', T('joinBtn'));
+  }).catch(function (e) { if (S.view === 'join') gatePage(T('appName'), e.message); });
+}
+function renderReset(token) {
+  S.view = 'reset';
+  gatePage(T('resetPw'), '', '<input type="hidden" name="token" value="' + esc(token) + '"><label class="f" for="rp">' + T('choosePw') + '</label><input type="password" id="rp" name="password" dir="ltr" minlength="8" maxlength="72" autocomplete="new-password" required>', T('save'));
+}
+function submitGate(kind, fd) {
+  var pw = fd.get('password'), email = String(fd.get('email') || '').trim();
+  return access(kind === 'join' ? { action: 'join', code: fd.get('code'), name: String(fd.get('name')).trim(), email: email, password: pw } : { action: 'reset_use', token: fd.get('token'), password: pw })
+    .then(function (d) {
+      clearGate();
+      return signIn(email || d.email, pw).then(loadMe).then(route).catch(function (e) { renderLogin(e.message); });
+    });
+}
+
 function renderWaiting() {
   S.view = 'waiting';
   shell(T('appName'), '<div class="card" style="text-align:center;margin-top:30px"><h2>' + T('waitingApproval') + '</h2><p class="muted">' + T('waitingApprovalText') + '</p><button class="btn" data-act="reloadme">' + T('reload') + '</button></div>');
@@ -608,13 +672,14 @@ function showHome(quiet) {
     rest('GET', 'clients', 'select=*&order=name'),
     rest('GET', 'posts', 'select=client_id,status&status=in.(waiting_review,changes_requested)'),
     rest('GET', 'week_tasks', 'select=client_id&done=eq.false'),
-    rest('GET', 'comments', 'select=client_id&author_role=eq.client&created_at=gte.' + encodeURIComponent(since))
+    rest('GET', 'comments', 'select=client_id&author_role=eq.client&created_at=gte.' + encodeURIComponent(since)),
+    rest('GET', 'profiles', 'select=id,role,client_id,requested_client_id')
   ]).then(function (r) {
-    S.clients = r[0];
+    S.clients = r[0]; var reqs = r[4].filter(isRequest).length;
     function count(list, cid, st) { return list.filter(function (x) { return x.client_id === cid && (!st || x.status === st); }).length; }
     var totalCh = r[1].filter(function (x) { return x.status === 'changes_requested'; }).length + r[3].length;
     var html = '<div class="row" style="margin-bottom:12px"><a class="btn" href="#inbox">📥 ' + T('inbox') + (totalCh ? ' <span class="chip red">' + totalCh + '</span>' : '') + '</a>' +
-      '<a class="btn" href="#users">👤 ' + T('users') + '</a><span class="grow"></span><a class="btn primary" href="#edit">+ ' + T('addClient') + '</a></div>';
+      '<a class="btn" href="#users">👤 ' + T('users') + (reqs ? ' <span class="chip red">' + reqs + '</span>' : '') + '</a><span class="grow"></span><a class="btn primary" href="#edit">+ ' + T('addClient') + '</a></div>';
     if (!S.clients.length) html += '<div class="empty">' + T('addClient') + '</div>';
     S.clients.forEach(function (c) {
       var w = count(r[1], c.id, 'waiting_review'), ch = count(r[1], c.id, 'changes_requested'), fb = count(r[3], c.id), tk = count(r[2], c.id);
@@ -1215,21 +1280,55 @@ function showInbox(quiet) {
 }
 
 /* ---------- users (admin) ---------- */
-function showUsers() {
+function isRequest(u) { return u.role === 'client' && !u.client_id && !!u.requested_client_id; }
+function shareBtns(url, msg) {
+  return '<button type="button" class="btn small" data-act="copylink" data-link="' + esc(url) + '">' + T('copyLink') + '</button>' +
+    '<a class="btn small" target="_blank" rel="noopener" href="https://wa.me/?text=' + encodeURIComponent(msg + '\n' + url) + '">' + T('whatsapp') + '</a>';
+}
+// quiet: true = background check, 'redraw' = after a change, without the loading screen
+function showUsers(quiet) {
   S.view = 'users';
-  shell(T('users'), '<div class="loading">…</div>', { back: '#' });
-  Promise.all([rest('GET', 'profiles', 'select=*&order=created_at'), rest('GET', 'clients', 'select=id,name&order=name')]).then(function (r) {
-    var html = '<p class="muted small">' + esc(T('usersHint')) + '</p><div class="card ulist">';
-    r[0].forEach(function (u) {
+  if (!quiet) shell(T('users'), '<div class="loading">…</div>', { back: '#' });
+  return Promise.all([rest('GET', 'profiles', 'select=*&order=created_at'), rest('GET', 'clients', 'select=id,name&order=name'), rest('GET', 'join_links', 'select=*')]).then(function (r) {
+    var names = {}, links = {}; r[1].forEach(function (c) { names[c.id] = c.name; }); r[2].forEach(function (l) { links[l.client_id] = l; });
+    var reqs = r[0].filter(isRequest), html = '<p class="muted small">' + esc(T('usersHint')) + '</p>';
+    if (reqs.length) html += '<h2>' + T('joinReq') + ' (' + reqs.length + ')</h2>' + reqs.map(function (u) {
+      return '<div class="card req"><b><bdi>' + esc(u.name || '') + '</bdi></b><div class="muted small"><bdi>' + esc(u.email || '') + '</bdi></div><div style="margin:6px 0 12px">' + esc(T('wantsJoin').replace('{c}', names[u.requested_client_id] || '')) + '</div>' +
+        '<div class="row"><button class="btn primary" data-act="japprove" data-id="' + u.id + '" data-cid="' + u.requested_client_id + '">' + T('approveBtn') + '</button><button class="btn" data-act="jdecline" data-id="' + u.id + '">' + T('declineBtn') + '</button></div></div>';
+    }).join('');
+    html += '<div class="card"><h3>' + T('joinLinks') + '</h3><p class="muted small" style="margin:0 0 4px">' + T('joinLinksHint') + '</p>' + r[1].map(function (c) {
+      var l = links[c.id], h = '<div class="jl"><b><bdi>' + esc(c.name) + '</bdi>' + (l && !l.active ? ' <span class="chip">' + T('isOff') + '</span>' : '') + '</b><div class="row">';
+      if (l && l.active) h += shareBtns(linkUrl('join', l.code), T('joinMsg').replace('{c}', c.name));
+      if (l) h += '<button class="btn small" data-act="jtoggle" data-cid="' + c.id + '" data-on="' + (l.active ? '' : '1') + '">' + T(l.active ? 'linkOff' : 'linkOn') + '</button>';
+      return h + '<button class="btn small" data-act="jlink" data-cid="' + c.id + '" data-has="' + (l ? '1' : '') + '">' + T(l ? 'linkNew' : 'makeLink') + '</button></div></div>';
+    }).join('') + '</div><div class="card ulist"><h3>' + T('people') + '</h3>';
+    r[0].filter(function (u) { return !isRequest(u); }).forEach(function (u) {
       var me = u.id === S.me.id;
       html += '<form class="urow" data-form="user" data-id="' + u.id + '"><div class="small muted" dir="ltr" style="text-align:start">' + esc(u.email || '') + '</div><div class="two" style="margin-top:6px">' +
         '<input name="name" value="' + esc(u.name || '') + '" placeholder="' + esc(T('name')) + '">' +
         '<select name="role"' + (me ? ' disabled' : '') + '><option value="client"' + (u.role === 'client' ? ' selected' : '') + '>' + T('client') + '</option><option value="admin"' + (u.role === 'admin' ? ' selected' : '') + '>Admin</option></select>' +
-        '<select name="client_id"><option value="">' + T('waitingApproval') + '</option>' + r[1].map(function (c) { return '<option value="' + c.id + '"' + (c.id === u.client_id ? ' selected' : '') + '>' + esc(c.name) + '</option>'; }).join('') + '</select>' +
-        '<button class="btn small">' + T('save') + '</button></div></form>';
+        '<select name="client_id"><option value="">' + T(u.role === 'admin' ? 'client' : 'waitingApproval') + '</option>' + r[1].map(function (c) { return '<option value="' + c.id + '"' + (c.id === u.client_id ? ' selected' : '') + '>' + esc(c.name) + '</option>'; }).join('') + '</select>' +
+        '<button class="btn small">' + T('save') + '</button></div>' +
+        (u.role === 'client' ? '<button type="button" class="linkbtn" data-act="preset" data-id="' + u.id + '" data-name="' + esc(u.name || u.email || '') + '">' + T('resetLink') + '</button>' : '') + '</form>';
     });
-    $('#main').innerHTML = html + '</div>';
-  }).catch(fail);
+    paint('users', html + '</div>', quiet === true);
+  }).catch(quiet === true ? function () {} : fail);
+}
+function newCode() { return Array.prototype.map.call(crypto.getRandomValues(new Uint8Array(24)), function (b) { return ('0' + b.toString(16)).slice(-2); }).join(''); }
+function userAction(act, el) {
+  if (!needOnline()) return;
+  var d = el.dataset, ask = act === 'jdecline' ? 'sureDecline' : act === 'jlink' && d.has ? 'sureNew' : null, job;
+  if (ask && d.armed !== '1') { d.armed = '1'; el.textContent = T(ask); el.style.background = 'var(--ruby-tint)'; return; }
+  el.disabled = true;
+  if (act === 'japprove') job = rest('PATCH', 'profiles', 'id=eq.' + d.id, { client_id: d.cid, requested_client_id: null }).then(function () { toast(T('approvedToast')); });
+  else if (act === 'jdecline') job = access({ action: 'decline', id: d.id }, true).then(function () { toast(T('declinedToast')); });
+  else if (act === 'jtoggle') job = rest('PATCH', 'join_links', 'client_id=eq.' + d.cid, { active: !!d.on });
+  else if (act === 'jlink') job = d.has ? rest('PATCH', 'join_links', 'client_id=eq.' + d.cid, { code: newCode(), active: true }) : rest('POST', 'join_links', '', { client_id: d.cid, code: newCode() });
+  else return access({ action: 'reset_create', id: d.id }, true).then(function (r) {
+    var url = linkUrl('reset', r.token);
+    showSheet('<div class="sh-head"><button class="iconbtn" data-act="close" aria-label="' + esc(T('close')) + '">✕</button><div class="grow"><b>' + T('resetTitle') + '</b></div></div><p>' + esc(T('resetFor').replace('{n}', d.name)) + '</p><div class="linkbox" dir="ltr">' + esc(url) + '</div><div class="row">' + shareBtns(url, T('resetMsg')) + '</div>');
+  }).catch(fail).then(function () { el.disabled = false; });
+  return job.then(function () { if (S.view === 'users') return showUsers('redraw'); }).catch(function (e) { el.disabled = false; fail(e); });
 }
 
 /* ---------- actions ---------- */
@@ -1265,8 +1364,12 @@ document.addEventListener('click', function (e) {
   switch (act) {
     case 'lang':
       S.lang = S.lang === 'ar' ? 'en' : 'ar'; lsSet('portal_lang', S.lang); applyLang();
+      if (gate()) break;
       if (S.me) { var keep = S.openPostId; route(); if (keep && S.view === 'client') S.pendingOpen = keep; } else renderLogin(); break;
     case 'logout': doLogout(); break;
+    case 'gohome': clearGate(); if (S.me) route(); else boot(); break;
+    case 'japprove': case 'jdecline': case 'jlink': case 'jtoggle': case 'preset': userAction(act, el); break;
+    case 'copylink': copyText(el.dataset.link); break;
     case 'reloadme': loadMe().then(route).catch(fail); break;
     case 'forgot':
       var em = $('input[name=email]') && $('input[name=email]').value.trim();
@@ -1356,6 +1459,11 @@ document.addEventListener('submit', function (e) {
     signIn(fd.get('email').trim(), fd.get('password')).then(loadMe).then(route).catch(function (er) { done(); $('#lerr').textContent = er.message; });
     return;
   }
+  if (kind === 'join' || kind === 'reset') {
+    btn.disabled = true; $('#lerr').textContent = '';
+    submitGate(kind, fd).catch(function (er) { done(); if ($('#lerr')) $('#lerr').textContent = er.message; });
+    return;
+  }
   if (kind === 'setpw') {
     btn.disabled = true;
     authFetch('/auth/v1/user', { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ password: fd.get('password') }) })
@@ -1399,7 +1507,7 @@ document.addEventListener('submit', function (e) {
   } else if (kind === 'user') {
     var ub = { name: fd.get('name').trim() || null, client_id: fd.get('client_id') || null };
     if (fd.get('role')) ub.role = fd.get('role');
-    rest('PATCH', 'profiles', 'id=eq.' + f.dataset.id, ub).then(function () { toast(T('saved')); }).catch(fail).then(done);
+    rest('PATCH', 'profiles', 'id=eq.' + f.dataset.id, ub).then(function () { toast(T('saved')); return showUsers('redraw'); }).catch(fail).then(done);
   }
 });
 
@@ -1486,7 +1594,7 @@ function uploadLogo(cid, file) {
    1. Posts, feedback, tasks: checked every 20 seconds and whenever the portal is opened again.
    2. New portal versions: checked every 2 minutes and whenever it is opened again, then the page reloads itself.
    Neither happens while someone is typing, saving, uploading or playing a video. */
-var newVersion = null, lastTouch = 0, refreshing = false, swReg = null;
+var newVersion = null, lastTouch = 0, liveBusy = false, swReg = null;
 ['pointerdown', 'keydown', 'touchmove', 'wheel'].forEach(function (n) { document.addEventListener(n, function () { lastTouch = Date.now(); }, { passive: true, capture: true }); });
 function isDirty() {
   return $$('input,textarea,select').some(function (f) {
@@ -1502,15 +1610,16 @@ function canInterrupt() {
     !$$('video').some(function (v) { return !v.paused && !v.ended; });
 }
 function liveRefresh() {
-  if (refreshing || document.visibilityState !== 'visible' || !navigator.onLine || !S.me || !canInterrupt()) return;
-  var job = S.view === 'home' ? showHome(true) : S.view === 'inbox' ? showInbox(true) : S.view === 'client' && S.client ? refreshClient() : null;
+  if (liveBusy || document.visibilityState !== 'visible' || !navigator.onLine || !S.me || !canInterrupt()) return;
+  var job = S.view === 'home' ? showHome(true) : S.view === 'inbox' ? showInbox(true) : S.view === 'users' && !sheetOpen() ? showUsers(true) : S.view === 'waiting' ? loadMe().then(function () { if (S.view === 'waiting' && S.me.client_id) route(); }) : S.view === 'client' && S.client ? refreshClient() : null;
   if (!job) return;
-  refreshing = true; function done() { refreshing = false; } job.then(done, done);
+  liveBusy = true; function done() { liveBusy = false; } job.then(done, done);
 }
 function refreshClient() {
   var cid = S.client.id, month = S.month, hash = location.hash, writes = S.writes, me = S.me;
   return fetchClient(cid, S.plan || isAdmin() ? month : null).then(function (d) {
     if (S.view !== 'client' || S.me !== me || !S.client || S.client.id !== cid || S.month !== month || location.hash !== hash) return;   // moved on meanwhile
+    if (!d.client && S.online && !isAdmin()) return loadMe().then(function () { if (!S.me.client_id) route(); });   // access was removed
     if (!d.client || !S.online || S.writes !== writes || !canInterrupt() || clientData(d) === clientData(S)) return;
     var id = S.openPostId, find = function (l) { return JSON.stringify(l.filter(function (p) { return p.id === id; })[0] || null); };
     var was = find(S.posts), now = find(d.posts);
@@ -1586,6 +1695,7 @@ function boot() {
     return renderLogin(eq.get('error_description'));
   }
   S.session = loadSession();
+  if (gate()) return;
   if (!S.session) return renderLogin();
   loadMe().then(function () {
     var shown = route(), back = resumeAfterUpdate();
