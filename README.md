@@ -22,9 +22,9 @@ A PWA where Mo shares each client's monthly social media plan. Clients view post
 10. Open `https://mbproductionmedia.github.io/portal/` and sign in.
 
 ## Adding people
-1. In the app go to **Users**. Beside the client, tap **Create link**, then **WhatsApp** or **Copy link**. One link works for all their employees.
+1. In the app go to **Users**. Each client has a **Client link** and an **Employee link**. Tap **Create link**, then **WhatsApp** or **Copy link**. The employee link works for the whole team.
 2. They sign up with their name, email and their own password, and see "waiting for approval".
-3. They appear at the top of **Users**. Tap **Approve** or **Decline**.
+3. They appear at the top of **Users**, labelled Client or Employee. Tap **Approve** or **Decline**.
 - Forgotten password: tap **Reset link** beside the person and send it to them. It works once, for 24 hours.
 - Keep "Allow new users to sign up" OFF in Supabase. Join links work without it.
 

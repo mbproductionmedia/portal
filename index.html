@@ -184,12 +184,18 @@ html[dir=rtl] .post .ptxt b{text-align:right}
 .gallery>video{aspect-ratio:9/16;object-fit:contain;max-height:70vh;width:auto;background:var(--navy)}
 .gallery.single>*{width:100%}
 .gidx{font-size:13px;color:var(--muted);margin:-4px 0 12px;font-feature-settings:"tnum"}
-.mgrid{display:flex;flex-wrap:wrap;gap:12px 8px}
-.mgrid .mitem{width:calc((100% - 8px)/2);max-width:172px}
-.mitem .mt{width:100%;aspect-ratio:1;height:auto;border-radius:8px;object-fit:cover;background:var(--soft);display:block}
-.mitem .mc{display:flex;justify-content:space-between;gap:2px;margin-top:6px}
-.mitem .mc button,.mitem .mc a{display:flex;align-items:center;justify-content:center;width:36px;height:36px;background:var(--canvas);border:1px solid var(--line);border-radius:9999px;font-size:14px;padding:0}
-.mitem .mc button:disabled{opacity:.4}
+.mstrip{display:flex;gap:10px;overflow-x:auto;padding:2px 2px 8px;margin-top:10px;-webkit-overflow-scrolling:touch}
+.mitem{flex:none;width:112px;text-align:center}
+.mitem .mt{width:100%;aspect-ratio:4/5;height:auto;border-radius:8px;object-fit:cover;background:var(--soft);display:block}
+.mitem.first .mt{outline:2px solid var(--primary);outline-offset:-2px}
+.mitem .mc{display:flex;justify-content:center;gap:8px;margin:8px 0 6px}
+.mitem .mc button{display:flex;align-items:center;justify-content:center;width:44px;height:44px;background:var(--canvas);border:1px solid var(--line);border-radius:9999px;font-size:20px;padding:0}
+.mitem .mc button:disabled{opacity:.35}
+.mitem .cv{display:block;width:100%;min-height:36px;padding:8px 2px;font-size:13px;line-height:20px;color:var(--primary-deep);background:none;border:0}
+.mitem .cv.on{color:var(--ink);font-weight:400}
+.mitem .mrm{display:none;width:100%;min-height:36px;padding:6px 2px;font-size:13px;color:var(--ruby);background:none;border:1px solid var(--line);border-radius:24px}
+.mstrip.rm .mrm{display:block}.mstrip.rm .mc,.mstrip.rm .cv{display:none}.mstrip.rm .mrm{margin-top:8px}
+.capbox{min-height:130px;text-align:start;unicode-bidi:plaintext}
 .vtag{position:relative}.vtag:after{content:"▶";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:18px;color:#fff;text-shadow:0 0 6px var(--navy)}
 .comment{padding:10px 0;border-bottom:1px solid var(--line)}
 .comment .ch{font-size:13px;color:var(--muted);margin-bottom:2px}
@@ -231,6 +237,7 @@ details summary{cursor:pointer;color:var(--muted);font-size:15px;padding:6px 0}
 .ulist .urow:last-child{border:none}
 .req{border-inline-start:4px solid var(--primary)}.req b{font-size:18px;font-weight:300}
 .jl{padding:12px 0;border-bottom:1px solid var(--line)}.jl:last-child{border:0;padding-bottom:0}.jl b{display:block;margin-bottom:8px}
+.jk{margin-top:10px}.jk .small{margin-bottom:6px;color:var(--muted)}
 .linkbox{background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:10px 12px;margin:12px 0;font-size:13px;overflow-wrap:anywhere;user-select:all;-webkit-user-select:all}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 @media (min-width:768px){.card{padding:24px}.btn,.iconbtn,input:not([type=checkbox]):not([type=color]),select{min-height:40px}}
@@ -244,7 +251,7 @@ details summary{cursor:pointer;color:var(--muted);font-size:15px;padding:6px 0}
 <script src="config.js"></script>
 <script>
 'use strict';
-var VERSION = 'v0.5';
+var VERSION = 'v0.5.1';
 var CFG = window.PORTAL_CONFIG || {};
 var SUPA = String(CFG.url || '').replace(/\/+$/, '');
 var KEY = CFG.anonKey || '';
@@ -274,10 +281,10 @@ var L = {
     deletePost: 'Delete post', confirmDelete: 'Tap again to delete', del: 'Delete', cancel: 'Cancel', close: 'Close', preview: 'Preview',
     pasteHere: 'Paste the plan table here (Date | Day | Week | Project | Post). Day off rows are skipped.', postsFound: 'posts found', create: 'Create',
     copied: 'Copied', changesBanner: '{n} posts need changes', role: 'Role', name: 'Name', client: 'Client',
-    usersHint: 'Send a client their join link. Each employee signs up on their own and appears here for you to approve.',
-    joinTitle: 'Join {c}', joinIntro: 'Create your own login. MB Production will approve it.', joinBtn: 'Sign up', fullName: 'Your name', choosePw: 'Choose a password (8 characters or more)',
+    usersHint: 'Send each client their links. Everyone signs up on their own and appears here for you to approve.',
+    kindOf_client: 'Client', kindOf_employee: 'Employee', link_client: 'Client link', link_employee: 'Employee link', kindAsk: 'Client or employee?', capPh: 'Arabic, English or both', picOrder: 'Picture order', picOrderHint: 'The first one is the cover.', cover: 'Cover', makeCover: 'Make cover', earlier: 'Move earlier', later: 'Move later', ca_media_order: 'changed the picture order', removePics: 'Remove a picture', removeThis: 'Remove', sureRemove: 'Tap again', joinTitle: 'Join {c}', joinIntro: 'Create your own login. MB Production will approve it.', joinBtn: 'Sign up', fullName: 'Your name', choosePw: 'Choose a password (8 characters or more)',
     joinReq: 'Waiting for your approval', approveBtn: 'Approve', declineBtn: 'Decline', sureDecline: 'Tap again to decline', wantsJoin: 'wants to join {c}', approvedToast: 'Approved', declinedToast: 'Declined',
-    joinLinks: 'Join links', joinLinksHint: 'One link works for everyone at that client. Nobody sees anything until you approve them.', makeLink: 'Create link', copyLink: 'Copy link', whatsapp: 'WhatsApp', linkOff: 'Switch off', linkOn: 'Switch on', linkNew: 'New link', sureNew: 'Tap again: the old link stops', isOff: 'Switched off',
+    joinLinks: 'Join links', joinLinksHint: 'Use the client link for the client, and the employee link for everyone on their team. Nobody sees anything until you approve them.', makeLink: 'Create link', copyLink: 'Copy link', whatsapp: 'WhatsApp', linkOff: 'Switch off', linkOn: 'Switch on', linkNew: 'New link', sureNew: 'Tap again: the old link stops', isOff: 'Switched off',
     people: 'People', resetLink: 'Reset link', resetTitle: 'Password reset link', resetFor: 'Send this to {n}. It works once, for 24 hours.', resetPw: 'Choose a new password',
     joinMsg: 'Hello, this is your link to join {c} on the MB Production content portal:', resetMsg: 'Hello, use this link to choose a new password for the MB Production content portal. It works once, for 24 hours:',
     signedInAs: 'You are already signed in', signedInText: 'To use this link, log out first.', openPortal: 'Open the portal', haveLogin: 'I already have a login',
@@ -286,7 +293,7 @@ var L = {
     brandColors: 'Brand colours (hex codes, separated by commas)', fonts: 'Fonts', tone: 'Tone of voice', brandNotes: 'Notes', noBrand: 'Brand kit not added yet.',
     uploading: 'Uploading', changesTitle: 'Changes requested', recentFeedback: 'Recent feedback from clients', nothing: 'All clear. Nothing waiting.',
     waiting: 'waiting', changes: 'changes', newFb: 'new feedback', openTasks: 'open tasks', planMonth: 'Plan month', otherDays: 'Other days',
-    ca_caption_ar: 'changed the Arabic caption', ca_caption_en: 'changed the English caption', ca_status: 'changed status', ca_date: 'moved the post',
+    ca_caption_ar: 'changed the caption', ca_caption_en: 'changed the caption', ca_status: 'changed status', ca_date: 'moved the post',
     attached: 'Attached a file', setup: 'Setup needed', setupText: 'Open config.js and add your Supabase Project URL and anon key.', notFound: 'Not found',
     askChanges: 'What should we change?', notePh: 'Write a short note...', sendRequest: 'Send request', noteNeeded: 'Write a short note first.',
     approveLater: 'You can approve once the media is added.', igReview: 'Review', igLeft: '{n} waiting for your review', igDone: 'All reviewed, thank you', igSoon: 'Your posts are being prepared. They will appear here.', updated: 'Updated to the latest version', igStories: 'Stories', yourTask: 'Your task', yourTasks: 'Your tasks', editCaption: 'Edit the caption', fbSent: 'Feedback sent',
@@ -313,10 +320,10 @@ var L = {
     deletePost: 'حذف المنشور', confirmDelete: 'اضغط مرة أخرى للحذف', del: 'حذف', cancel: 'إلغاء', close: 'إغلاق', preview: 'معاينة',
     pasteHere: 'الصق جدول الخطة هنا (التاريخ | اليوم | الأسبوع | المشروع | المنشور).', postsFound: 'منشورات', create: 'إنشاء',
     copied: 'تم النسخ', changesBanner: '{n} منشورات تحتاج تعديل', role: 'الدور', name: 'الاسم', client: 'العميل',
-    usersHint: 'أرسل للعميل رابط الانضمام. يسجل كل موظف بنفسه ثم يظهر هنا لتوافق عليه.',
-    joinTitle: 'الانضمام إلى {c}', joinIntro: 'أنشئ حسابك الخاص، وستوافق عليه MB Production.', joinBtn: 'تسجيل', fullName: 'اسمك', choosePw: 'اختر كلمة مرور (8 أحرف أو أكثر)',
+    usersHint: 'أرسل لكل عميل روابطه. يسجل كل شخص بنفسه ثم يظهر هنا لتوافق عليه.',
+    kindOf_client: 'العميل', kindOf_employee: 'موظف', link_client: 'رابط العميل', link_employee: 'رابط الموظفين', kindAsk: 'عميل أم موظف؟', capPh: 'بالعربي أو الإنجليزي أو كليهما', picOrder: 'ترتيب الصور', picOrderHint: 'الأولى هي الغلاف.', cover: 'الغلاف', makeCover: 'اجعلها الغلاف', earlier: 'تقديم', later: 'تأخير', ca_media_order: 'غيّر ترتيب الصور', removePics: 'حذف صورة', removeThis: 'حذف', sureRemove: 'اضغط مرة أخرى', joinTitle: 'الانضمام إلى {c}', joinIntro: 'أنشئ حسابك الخاص، وستوافق عليه MB Production.', joinBtn: 'تسجيل', fullName: 'اسمك', choosePw: 'اختر كلمة مرور (8 أحرف أو أكثر)',
     joinReq: 'بانتظار موافقتك', approveBtn: 'موافقة', declineBtn: 'رفض', sureDecline: 'اضغط مرة أخرى للرفض', wantsJoin: 'طلب الانضمام إلى {c}', approvedToast: 'تمت الموافقة', declinedToast: 'تم الرفض',
-    joinLinks: 'روابط الانضمام', joinLinksHint: 'رابط واحد لجميع موظفي العميل. لا يرى أحد شيئاً قبل موافقتك.', makeLink: 'إنشاء رابط', copyLink: 'نسخ الرابط', whatsapp: 'واتساب', linkOff: 'إيقاف', linkOn: 'تشغيل', linkNew: 'رابط جديد', sureNew: 'اضغط مرة أخرى: سيتوقف الرابط القديم', isOff: 'متوقف',
+    joinLinks: 'روابط الانضمام', joinLinksHint: 'استخدم رابط العميل للعميل نفسه، ورابط الموظفين لفريقه. لا يرى أحد شيئاً قبل موافقتك.', makeLink: 'إنشاء رابط', copyLink: 'نسخ الرابط', whatsapp: 'واتساب', linkOff: 'إيقاف', linkOn: 'تشغيل', linkNew: 'رابط جديد', sureNew: 'اضغط مرة أخرى: سيتوقف الرابط القديم', isOff: 'متوقف',
     people: 'الأشخاص', resetLink: 'رابط كلمة المرور', resetTitle: 'رابط كلمة مرور جديدة', resetFor: 'أرسله إلى {n}. يعمل مرة واحدة خلال 24 ساعة.', resetPw: 'اختر كلمة مرور جديدة',
     joinMsg: 'مرحباً، هذا رابط الانضمام إلى {c} في بوابة محتوى MB Production:', resetMsg: 'مرحباً، استخدم هذا الرابط لاختيار كلمة مرور جديدة لبوابة محتوى MB Production. يعمل مرة واحدة خلال 24 ساعة:',
     signedInAs: 'لقد سجلت الدخول بالفعل', signedInText: 'لاستخدام هذا الرابط، سجل الخروج أولاً.', openPortal: 'فتح البوابة', haveLogin: 'لدي حساب بالفعل',
@@ -325,7 +332,7 @@ var L = {
     brandColors: 'ألوان العلامة (رموز hex مفصولة بفواصل)', fonts: 'الخطوط', tone: 'أسلوب الكتابة', brandNotes: 'ملاحظات', noBrand: 'لم تتم إضافة هوية العلامة بعد.',
     uploading: 'جاري الرفع', changesTitle: 'مطلوب تعديل', recentFeedback: 'آخر ملاحظات العملاء', nothing: 'لا يوجد شيء معلق.',
     waiting: 'بانتظار', changes: 'تعديل', newFb: 'ملاحظات جديدة', openTasks: 'مهام', planMonth: 'شهر الخطة', otherDays: 'أيام أخرى',
-    ca_caption_ar: 'عدّل النص العربي', ca_caption_en: 'عدّل النص الإنجليزي', ca_status: 'غيّر الحالة', ca_date: 'نقل المنشور',
+    ca_caption_ar: 'عدّل النص', ca_caption_en: 'عدّل النص', ca_status: 'غيّر الحالة', ca_date: 'نقل المنشور',
     attached: 'أرفق ملفاً', setup: 'الإعداد مطلوب', setupText: 'افتح config.js وأضف رابط مشروع Supabase والمفتاح.', notFound: 'غير موجود',
     askChanges: 'ما التعديل المطلوب؟', notePh: 'اكتب ملاحظة قصيرة...', sendRequest: 'إرسال الطلب', noteNeeded: 'اكتب ملاحظة قصيرة أولاً.',
     approveLater: 'يمكنك الموافقة بعد إضافة الوسائط.', igReview: 'مراجعة', igLeft: 'بانتظار مراجعتك: {n}', igDone: 'تمت مراجعة الكل، شكراً لك', igSoon: 'منشوراتك قيد التجهيز وستظهر هنا.', updated: 'تم التحديث إلى آخر إصدار', igStories: 'القصص', yourTask: 'مهمتك', yourTasks: 'مهامك', editCaption: 'تعديل النص', fbSent: 'تم إرسال الملاحظات',
@@ -870,8 +877,7 @@ function renderInsta() {
     }).join('') + '</div>';
   } else {
     h += list.map(function (p) {
-      var ms = mine(p), caps = [['ar', p.caption_ar], ['en', p.caption_en]].filter(function (x) { return String(x[1] || '').trim(); });
-      var all = caps.map(function (x) { return x[1]; }).join('\n'), long = all.length > 130 || all.split('\n').length > 3;
+      var ms = mine(p), all = capText(p).trim(), long = all.length > 130 || all.split('\n').length > 3;
       return '<article class="igpost" id="ig-' + p.id + '"><div class="igph">' + ava(true) + '<b dir="auto">' + esc(user) + '</b>' + openBtn(p) + '</div>' +
         '<div class="igbox" dir="ltr"><div class="igslides">' + (ms.length ? ms.map(function (m) {
           return m.kind === 'video' ? '<video controls playsinline preload="none" data-sign="' + esc(m.path) + '"' + (m.thumb_path ? ' data-sign-poster="' + esc(m.thumb_path) + '"' : '') + '></video>'
@@ -880,7 +886,7 @@ function renderInsta() {
         (ms.length > 1 ? '<span class="igcount">1/' + ms.length + '</span><button class="igarr p" data-act="igslide" data-dir="-1" aria-label="previous">‹</button><button class="igarr n" data-act="igslide" data-dir="1" aria-label="next">›</button>' : '') + '</div>' +
         (ms.length > 1 ? '<div class="igdots" dir="ltr">' + ms.map(function (m, i) { return '<i' + (i ? '' : ' class="on"') + '></i>'; }).join('') + '</div>' : '') +
         '<div class="igicons"><span>' + IG.like + '</span><span>' + IG.talk + '</span><span>' + IG.send + '</span><span>' + IG.keep + '</span></div>' +
-        (caps.length ? '<div class="igcap"><div class="w' + (long ? ' cut' : '') + '">' + caps.map(function (x) { return '<div class="c" lang="' + x[0] + '" dir="' + (x[0] === 'ar' ? 'rtl' : 'ltr') + '">' + esc(String(x[1]).trim()) + '</div>'; }).join('') + '</div>' +
+        (all ? '<div class="igcap"><div class="w' + (long ? ' cut' : '') + '">' + '<div class="c" style="unicode-bidi:plaintext;text-align:start" dir="auto">' + esc(all) + '</div>' + '</div>' +
           (long ? '<button data-act="igmore">' + T('igMore') + '</button>' : '') + '</div>' : '') +
         '<div class="igdate">' + esc(fmtShort(p.date)) + '</div></article>';
     }).join('');
@@ -967,7 +973,7 @@ function showSheet(html) {
 function openPost(id, keepScroll) {
   var p = S.posts.filter(function (x) { return x.id === id; })[0];
   if (!p) return;
-  var prevScroll = keepScroll && $('.sheet-card') ? $('.sheet-card').scrollTop : 0, prevPic = keepScroll && $('.gallery') ? $('.gallery').scrollLeft : 0;
+  var prevScroll = keepScroll && $('.sheet-card') ? $('.sheet-card').scrollTop : 0, prevPic = keepScroll && $('.gallery') ? $('.gallery').scrollLeft : 0, prevStrip = keepScroll && $('.mstrip') ? $('.mstrip').scrollLeft : 0;
   S.openPostId = id;
   Promise.all([
     rest('GET', 'comments', 'post_id=eq.' + id + '&select=*&order=created_at'),
@@ -981,6 +987,13 @@ function openPost(id, keepScroll) {
     if (!typed.length && S.unsent[id] && $('#fb textarea')) $('#fb textarea').value = S.unsent[id];
     if (prevScroll) $('.sheet-card').scrollTop = prevScroll;
     if (prevPic && $('.gallery')) $('.gallery').scrollLeft = prevPic;
+    if (prevStrip && $('.mstrip')) $('.mstrip').scrollLeft = prevStrip;
+    var mv = S.moved, it = mv && $('.mitem[data-mid="' + mv.id + '"]'); S.moved = null;
+    if (it) {   // stay with the picture that moved
+      it.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+      var fb = $('[data-dir="' + mv.to + '"]:not(:disabled)', it) || $('.mc button:not(:disabled)', it); if (fb) fb.focus({ preventScroll: true });
+      if (mv.to === 'cover' && $('.gallery')) $('.gallery').scrollLeft = 0;
+    }
   }).catch(function (e) { if (S.openPostId === id && S.shownPostId) S.openPostId = S.shownPostId; fail(e); });
 }
 // Text typed in the open post but not sent or saved yet, so a refresh never wipes it.
@@ -1004,16 +1017,20 @@ function renderPost(p, comments, logs) {
     }).join('') + '</div>' + (media.length > 1 ? '<div class="gidx">' + media.length + ' · ' + esc(T('media')) + '</div>' : '');
   } else h += '<div class="card empty small">' + T('noMedia') + '</div>';
 
-  // admin media manager
-  if (admin) {
-    h += '<div class="card"><h3>' + T('media') + '</h3><div class="mgrid">' + media.map(function (m, i) {
-      var tp = m.thumb_path || (m.kind === 'image' ? m.path : '');
-      return '<div class="mitem"><div class="' + (m.kind === 'video' ? 'vtag' : '') + '">' + (tp ? '<img class="mt" data-sign="' + esc(tp) + '" alt="">' : '<div class="mt"></div>') + '</div><div class="mc">' +
-        '<button data-act="mmove" data-id="' + m.id + '" data-dir="-1"' + (i === 0 ? ' disabled' : '') + '>' + (S.lang === 'ar' ? '›' : '‹') + '</button>' +
-        '<a data-sign="' + esc(m.path) + '" download="' + esc(m.name || 'file') + '" target="_blank" rel="noopener" aria-label="' + esc(T('download')) + '">⬇</a>' +
-        '<button data-act="mdel" data-id="' + m.id + '" aria-label="' + esc(T('del')) + '">✕</button>' +
-        '<button data-act="mmove" data-id="' + m.id + '" data-dir="1"' + (i === media.length - 1 ? ' disabled' : '') + '>' + (S.lang === 'ar' ? '‹' : '›') + '</button></div></div>';
-    }).join('') + '</div><label class="btn" style="margin-top:10px">⇪ ' + T('upload') + '<input type="file" data-change="upload" accept="image/*,video/*" multiple hidden></label><div id="upprog"></div></div>';
+  // picture order: Mo and the client both use this, the first one is the cover
+  var canOrder = media.length > 1 && (admin || p.status !== 'posted');
+  if (admin || canOrder) {
+    h += '<div class="card"><h3>' + T(media.length > 1 ? 'picOrder' : 'media') + '</h3>' + (media.length > 1 ? '<div class="muted small">' + T('picOrderHint') + '</div>' : '') +
+      (media.length ? '<div class="mstrip">' + media.map(function (m, i) {
+        var tp = m.thumb_path || (m.kind === 'image' ? m.path : ''), n = T('image') + ' ' + (i + 1), back = S.lang === 'ar';
+        return '<div class="mitem' + (i || !canOrder ? '' : ' first') + '" data-mid="' + m.id + '"><div class="' + (m.kind === 'video' ? 'vtag' : '') + '">' + (tp ? '<img class="mt" data-sign="' + esc(tp) + '" alt="' + esc(n) + '">' : '<div class="mt"></div>') + '</div>' +
+          (canOrder ? '<div class="mc"><button data-act="mmove" data-id="' + m.id + '" data-dir="-1" aria-label="' + esc(T('earlier') + ', ' + n) + '"' + (i === 0 ? ' disabled' : '') + '>' + (back ? '›' : '‹') + '</button>' +
+            '<button data-act="mmove" data-id="' + m.id + '" data-dir="1" aria-label="' + esc(T('later') + ', ' + n) + '"' + (i === media.length - 1 ? ' disabled' : '') + '>' + (back ? '‹' : '›') + '</button></div>' +
+            (i === 0 ? '<span class="cv on">★ ' + T('cover') + '</span>' : '<button class="cv" data-act="mcover" data-id="' + m.id + '" aria-label="' + esc(T('makeCover') + ', ' + n) + '">☆ ' + T('makeCover') + '</button>') : '') +
+          (admin ? '<button class="mrm" data-act="mdel" data-id="' + m.id + '" aria-label="' + esc(T('removeThis') + ', ' + n) + '">' + T('removeThis') + '</button>' : '') + '</div>';
+      }).join('') + '</div>' : '') +
+      (admin ? '<div class="row" style="margin-top:10px"><label class="btn">⇪ ' + T('upload') + '<input type="file" data-change="upload" accept="image/*,video/*" multiple hidden></label>' +
+        (media.length ? '<button class="linkbtn" data-act="mremove">' + T('removePics') + '</button>' : '') + '</div><div id="upprog"></div>' : '') + '</div>';
   }
 
   // review actions (client)
@@ -1044,9 +1061,8 @@ function renderPost(p, comments, logs) {
 
   // captions
   var canCap = admin || p.status !== 'posted';
-  var capHtml = '<form class="card" data-form="captions" data-post="' + p.id + '">' + (admin ? '<h3>' + T('captions') + '</h3>' : '<details><summary>✎ ' + T(canCap ? 'editCaption' : 'captions') + '</summary>') + '<label class="f">' + T('captionAr') + '</label><textarea name="caption_ar" dir="rtl" lang="ar"' + (canCap ? '' : ' readonly') + '>' + esc(p.caption_ar) + '</textarea>' +
-    '<label class="f">' + T('captionEn') + '</label><textarea name="caption_en" dir="ltr" lang="en"' + (canCap ? '' : ' readonly') + '>' + esc(p.caption_en) + '</textarea>' +
-    '<div class="row" style="margin-top:10px">' + (canCap ? '<button class="btn primary">' + T('saveCaptions') + '</button>' : '') + (admin ? '<button type="button" class="btn small" data-act="claude">✦ ' + T('draftClaude') + '</button>' : '') + '</div>' + (admin ? '' : '</details>') + '</form>';
+  var capHtml = '<form class="card" data-form="captions" data-post="' + p.id + '"><h3>' + T('captions') + '</h3><textarea class="capbox" name="caption" dir="auto" aria-label="' + esc(T('captions')) + '" placeholder="' + esc(T('capPh')) + '"' + (canCap ? '' : ' readonly') + '>' + esc(capText(p)) + '</textarea>' +
+    '<div class="row" style="margin-top:10px">' + (canCap ? '<button class="btn primary">' + T('saveCaptions') + '</button>' : '') + (admin ? '<button type="button" class="btn small" data-act="claude">✦ ' + T('draftClaude') + '</button>' : '') + '</div></form>';
   if (admin) h += capHtml;
 
   // feedback
@@ -1064,10 +1080,9 @@ function renderPost(p, comments, logs) {
   h += '<form data-form="comment" style="margin-top:10px"><textarea name="text" placeholder="' + esc(T('writeFeedback')) + '" style="min-height:70px"></textarea>' +
     '<div class="row" style="margin-top:8px">' + (media.length > 1 ? '<select name="media_id" style="width:auto"><option value="">' + T('about') + ': ' + T('general') + '</option>' +
       media.map(function (m, i) { return '<option value="' + m.id + '">' + T('image') + ' ' + (i + 1) + '</option>'; }).join('') + '</select>' : '') +
-    '<label class="btn small">📎 ' + T('attach') + '<input type="file" name="file" accept="image/*,video/*,application/pdf" hidden data-change="pickfile"></label><span class="small muted" id="pickname"></span>' +
-    '<span class="grow"></span><button class="btn primary">' + T('send') + '</button></div><div id="cprog"></div></form></div>';
+    '<span class="grow"></span><button class="btn primary">' + T('send') + '</button></div></form></div>';
 
-  if (!admin) h += capHtml;   // for the client, reviewing comes first and the caption stays folded
+  if (!admin) h += capHtml;   // for the client, reviewing comes first and the caption comes last
   if (fromClient.length) {
     h += '<div class="card"><h3>' + T('fromClient') + '</h3>' + fromClient.map(function (m) {
       return '<a class="att" data-sign="' + esc(m.path) + '" target="_blank" rel="noopener"' + (admin ? ' download="' + esc(m.name || 'file') + '"' : '') + '>' + (m.thumb_path ? '<img data-sign="' + esc(m.thumb_path) + '" alt="">' : '📎') + '<span>' + esc(m.name || '') + '</span></a> ';
@@ -1081,7 +1096,7 @@ function renderPost(p, comments, logs) {
   logs.forEach(function (l) {
     var nv = l.action === 'status' ? T('status_' + l.old_value) + ' → ' + T('status_' + l.new_value) : l.action === 'date' ? fmtShort(l.old_value) + ' → ' + fmtShort(l.new_value) : (l.new_value || '');
     h += '<div class="log"><b>' + esc(l.author_name || '') + '</b> ' + esc(T('ca_' + l.action)) + ' · ' + esc(fmtTime(l.created_at)) +
-      '<div class="lv"' + (l.action === 'caption_ar' ? ' dir="rtl"' : '') + '>' + esc(nv) + '</div></div>';
+      '<div class="lv" dir="auto">' + esc(nv) + '</div></div>';
   });
   h += '</details>';
   showSheet(h);
@@ -1189,11 +1204,11 @@ function copyText(t) {
   else fallback();
 }
 function planMarkdown() {
-  var rows = ['# ' + S.client.name + ' · ' + S.month, '', '| Date | Day | Week | Project | Post | Type | Status | Caption EN | Caption AR |', '|---|---|---|---|---|---|---|---|---|'];
+  var rows = ['# ' + S.client.name + ' · ' + S.month, '', '| Date | Day | Week | Project | Post | Type | Status | Caption |', '|---|---|---|---|---|---|---|---|'];
   S.posts.forEach(function (p) {
     var d = pd(p.date), w = weekFor(p.date);
     function cell(s) { return String(s || '').replace(/\|/g, '/').replace(/\r?\n/g, ' '); }
-    rows.push('| ' + d.toLocaleDateString('en-US', { month: 'short' }) + ' ' + d.getDate() + ' | ' + d.toLocaleDateString('en-US', { weekday: 'short' }) + ' | ' + (w ? w.number : '') + ' | ' + cell(p.project) + ' | ' + cell(p.title) + ' | ' + L.en['type_' + p.type] + ' | ' + L.en['status_' + p.status] + ' | ' + cell(p.caption_en) + ' | ' + cell(p.caption_ar) + ' |');
+    rows.push('| ' + d.toLocaleDateString('en-US', { month: 'short' }) + ' ' + d.getDate() + ' | ' + d.toLocaleDateString('en-US', { weekday: 'short' }) + ' | ' + (w ? w.number : '') + ' | ' + cell(p.project) + ' | ' + cell(p.title) + ' | ' + L.en['type_' + p.type] + ' | ' + L.en['status_' + p.status] + ' | ' + cell(capText(p)) + ' |');
   });
   return rows.join('\n');
 }
@@ -1202,7 +1217,7 @@ function claudePrompt(p) {
   return 'Write an Instagram caption for ' + S.client.name + '.\n' +
     'Post: ' + (p.title || '') + (p.project ? '\nProject: ' + p.project : '') + '\nType: ' + L.en['type_' + p.type] + '\nPosting date: ' + p.date +
     (b.tone ? '\nTone of voice: ' + b.tone : '') + (b.notes ? '\nBrand notes: ' + b.notes : '') +
-    (p.caption_en || p.caption_ar ? '\nCurrent draft:\n' + [p.caption_en, p.caption_ar].filter(Boolean).join('\n') : '') +
+    (capText(p) ? '\nCurrent draft:\n' + capText(p) : '') +
     '\n\nGive me one Arabic version (Bahraini dialect) and one English version, with a few relevant hashtags.';
 }
 
@@ -1285,31 +1300,35 @@ function shareBtns(url, msg) {
   return '<button type="button" class="btn small" data-act="copylink" data-link="' + esc(url) + '">' + T('copyLink') + '</button>' +
     '<a class="btn small" target="_blank" rel="noopener" href="https://wa.me/?text=' + encodeURIComponent(msg + '\n' + url) + '">' + T('whatsapp') + '</a>';
 }
+function kindChip(k) { return k ? ' <span class="chip">' + T('kindOf_' + k) + '</span>' : ''; }
 // quiet: true = background check, 'redraw' = after a change, without the loading screen
 function showUsers(quiet) {
   S.view = 'users';
   if (!quiet) shell(T('users'), '<div class="loading">…</div>', { back: '#' });
   return Promise.all([rest('GET', 'profiles', 'select=*&order=created_at'), rest('GET', 'clients', 'select=id,name&order=name'), rest('GET', 'join_links', 'select=*')]).then(function (r) {
-    var names = {}, links = {}; r[1].forEach(function (c) { names[c.id] = c.name; }); r[2].forEach(function (l) { links[l.client_id] = l; });
+    var names = {}, links = {}; r[1].forEach(function (c) { names[c.id] = c.name; }); r[2].forEach(function (l) { links[l.client_id + l.kind] = l; });
     var reqs = r[0].filter(isRequest), html = '<p class="muted small">' + esc(T('usersHint')) + '</p>';
     if (reqs.length) html += '<h2>' + T('joinReq') + ' (' + reqs.length + ')</h2>' + reqs.map(function (u) {
-      return '<div class="card req"><b><bdi>' + esc(u.name || '') + '</bdi></b><div class="muted small"><bdi>' + esc(u.email || '') + '</bdi></div><div style="margin:6px 0 12px">' + esc(T('wantsJoin').replace('{c}', names[u.requested_client_id] || '')) + '</div>' +
+      return '<div class="card req"><b><bdi>' + esc(u.name || '') + '</bdi>' + kindChip(u.member_kind) + '</b><div class="muted small"><bdi>' + esc(u.email || '') + '</bdi></div><div style="margin:6px 0 12px">' + esc(T('wantsJoin').replace('{c}', names[u.requested_client_id] || '')) + '</div>' +
         '<div class="row"><button class="btn primary" data-act="japprove" data-id="' + u.id + '" data-cid="' + u.requested_client_id + '">' + T('approveBtn') + '</button><button class="btn" data-act="jdecline" data-id="' + u.id + '">' + T('declineBtn') + '</button></div></div>';
     }).join('');
     html += '<div class="card"><h3>' + T('joinLinks') + '</h3><p class="muted small" style="margin:0 0 4px">' + T('joinLinksHint') + '</p>' + r[1].map(function (c) {
-      var l = links[c.id], h = '<div class="jl"><b><bdi>' + esc(c.name) + '</bdi>' + (l && !l.active ? ' <span class="chip">' + T('isOff') + '</span>' : '') + '</b><div class="row">';
-      if (l && l.active) h += shareBtns(linkUrl('join', l.code), T('joinMsg').replace('{c}', c.name));
-      if (l) h += '<button class="btn small" data-act="jtoggle" data-cid="' + c.id + '" data-on="' + (l.active ? '' : '1') + '">' + T(l.active ? 'linkOff' : 'linkOn') + '</button>';
-      return h + '<button class="btn small" data-act="jlink" data-cid="' + c.id + '" data-has="' + (l ? '1' : '') + '">' + T(l ? 'linkNew' : 'makeLink') + '</button></div></div>';
+      return '<div class="jl"><b><bdi>' + esc(c.name) + '</bdi></b>' + ['client', 'employee'].map(function (k) {
+        var l = links[c.id + k], at = ' data-cid="' + c.id + '" data-kind="' + k + '"', h = '<div class="jk"><div class="small">' + T('link_' + k) + (l && !l.active ? ' <span class="chip">' + T('isOff') + '</span>' : '') + '</div><div class="row">';
+        if (l && l.active) h += shareBtns(linkUrl('join', l.code), T('joinMsg').replace('{c}', c.name));
+        if (l) h += '<button class="btn small" data-act="jtoggle"' + at + ' data-on="' + (l.active ? '' : '1') + '">' + T(l.active ? 'linkOff' : 'linkOn') + '</button>';
+        return h + '<button class="btn small" data-act="jlink"' + at + ' data-has="' + (l ? '1' : '') + '">' + T(l ? 'linkNew' : 'makeLink') + '</button></div></div>';
+      }).join('') + '</div>';
     }).join('') + '</div><div class="card ulist"><h3>' + T('people') + '</h3>';
     r[0].filter(function (u) { return !isRequest(u); }).forEach(function (u) {
-      var me = u.id === S.me.id;
-      html += '<form class="urow" data-form="user" data-id="' + u.id + '"><div class="small muted" dir="ltr" style="text-align:start">' + esc(u.email || '') + '</div><div class="two" style="margin-top:6px">' +
-        '<input name="name" value="' + esc(u.name || '') + '" placeholder="' + esc(T('name')) + '">' +
-        '<select name="role"' + (me ? ' disabled' : '') + '><option value="client"' + (u.role === 'client' ? ' selected' : '') + '>' + T('client') + '</option><option value="admin"' + (u.role === 'admin' ? ' selected' : '') + '>Admin</option></select>' +
-        '<select name="client_id"><option value="">' + T(u.role === 'admin' ? 'client' : 'waitingApproval') + '</option>' + r[1].map(function (c) { return '<option value="' + c.id + '"' + (c.id === u.client_id ? ' selected' : '') + '>' + esc(c.name) + '</option>'; }).join('') + '</select>' +
+      var mail = '<div class="small muted"><bdi>' + esc(u.email || '') + '</bdi></div>';
+      if (u.role === 'admin') { html += '<div class="urow"><b><bdi>' + esc(u.name || '') + '</bdi></b> <span class="chip">Admin</span>' + mail + '</div>'; return; }   // admins are only added or changed by code
+      html += '<form class="urow" data-form="user" data-id="' + u.id + '">' + mail + '<div class="two" style="margin-top:6px">' +
+        '<input name="name" value="' + esc(u.name || '') + '" placeholder="' + esc(T('name')) + '" aria-label="' + esc(T('name')) + '">' +
+        '<select name="member_kind" aria-label="' + esc(T('kindAsk')) + '">' + (u.member_kind ? '' : '<option value="" selected>' + T('kindAsk') + '</option>') + ['client', 'employee'].map(function (k) { return '<option value="' + k + '"' + (k === u.member_kind ? ' selected' : '') + '>' + T('kindOf_' + k) + '</option>'; }).join('') + '</select>' +
+        '<select name="client_id" aria-label="' + esc(T('client')) + '"><option value="">' + T('waitingApproval') + '</option>' + r[1].map(function (c) { return '<option value="' + c.id + '"' + (c.id === u.client_id ? ' selected' : '') + '>' + esc(c.name) + '</option>'; }).join('') + '</select>' +
         '<button class="btn small">' + T('save') + '</button></div>' +
-        (u.role === 'client' ? '<button type="button" class="linkbtn" data-act="preset" data-id="' + u.id + '" data-name="' + esc(u.name || u.email || '') + '">' + T('resetLink') + '</button>' : '') + '</form>';
+        '<button type="button" class="linkbtn" data-act="preset" data-id="' + u.id + '" data-name="' + esc(u.name || u.email || '') + '">' + T('resetLink') + '</button></form>';
     });
     paint('users', html + '</div>', quiet === true);
   }).catch(quiet === true ? function () {} : fail);
@@ -1322,8 +1341,8 @@ function userAction(act, el) {
   el.disabled = true;
   if (act === 'japprove') job = rest('PATCH', 'profiles', 'id=eq.' + d.id, { client_id: d.cid, requested_client_id: null }).then(function () { toast(T('approvedToast')); });
   else if (act === 'jdecline') job = access({ action: 'decline', id: d.id }, true).then(function () { toast(T('declinedToast')); });
-  else if (act === 'jtoggle') job = rest('PATCH', 'join_links', 'client_id=eq.' + d.cid, { active: !!d.on });
-  else if (act === 'jlink') job = d.has ? rest('PATCH', 'join_links', 'client_id=eq.' + d.cid, { code: newCode(), active: true }) : rest('POST', 'join_links', '', { client_id: d.cid, code: newCode() });
+  else if (act === 'jtoggle') job = rest('PATCH', 'join_links', 'client_id=eq.' + d.cid + '&kind=eq.' + d.kind, { active: !!d.on });
+  else if (act === 'jlink') job = d.has ? rest('PATCH', 'join_links', 'client_id=eq.' + d.cid + '&kind=eq.' + d.kind, { code: newCode(), active: true }) : rest('POST', 'join_links', '', { client_id: d.cid, kind: d.kind, code: newCode() });
   else return access({ action: 'reset_create', id: d.id }, true).then(function (r) {
     var url = linkUrl('reset', r.token);
     showSheet('<div class="sh-head"><button class="iconbtn" data-act="close" aria-label="' + esc(T('close')) + '">✕</button><div class="grow"><b>' + T('resetTitle') + '</b></div></div><p>' + esc(T('resetFor').replace('{n}', d.name)) + '</p><div class="linkbox" dir="ltr">' + esc(url) + '</div><div class="row">' + shareBtns(url, T('resetMsg')) + '</div>');
@@ -1332,6 +1351,8 @@ function userAction(act, el) {
 }
 
 /* ---------- actions ---------- */
+// One caption per post, in any language. It is kept in caption_en; older Arabic text is joined in and moves there on the next save.
+function capText(p) { return [p.caption_ar, p.caption_en].filter(function (x) { return String(x || '').trim(); }).join('\n\n'); }
 function patchPost(id, body) { return rest('PATCH', 'posts', 'id=eq.' + id, body); }
 // Saves the open post's captions if they changed. Resolves when everything typed is stored.
 var capChain = Promise.resolve();
@@ -1339,10 +1360,11 @@ function saveCaptions() {
   var f = $('#sheet [data-form=captions]'); if (!f) return capChain;
   var id = f.dataset.post, p = S.posts.filter(function (x) { return x.id === id; })[0]; if (!p) return capChain;
   var body = {}, old = {};
-  ['caption_ar', 'caption_en'].forEach(function (k) {
-    var v = f.elements[k].value;
-    if (!f.elements[k].readOnly && v !== String(p[k] || '').replace(/\r\n?/g, '\n')) { body[k] = v; old[k] = p[k]; p[k] = v; }
-  });
+  var box = f.elements.caption, was = capText(p);
+  if (!box.readOnly && box.value !== was.replace(/\r\n?/g, '\n')) {
+    body.caption_en = box.value; if (p.caption_ar) body.caption_ar = '';
+    Object.keys(body).forEach(function (k) { old[k] = p[k]; p[k] = body[k]; });
+  }
   if (!Object.keys(body).length) return capChain;
   var job = capChain.catch(function () {}).then(function () { return patchPost(id, body); }).catch(function (e) {
     Object.keys(body).forEach(function (k) { if (p[k] === body[k]) p[k] = old[k]; });
@@ -1431,6 +1453,8 @@ document.addEventListener('click', function (e) {
       el.form.classList.add('hidden'); el.form.reset(); break;
     case 'claude': var cp = curPost(); if (cp) copyText(claudePrompt(cp)); break;
     case 'mmove': moveMedia(id, +el.dataset.dir); break;
+    case 'mcover': moveMedia(id, 'cover'); break;
+    case 'mremove': $('.mstrip').classList.toggle('rm'); el.textContent = T($('.mstrip').classList.contains('rm') ? 'cancel' : 'removePics'); break;
     case 'mdel': deleteMedia(id, el); break;
     case 'delpost':
       if (delArmed !== S.openPostId) { delArmed = S.openPostId; el.textContent = T('confirmDelete'); return; }
@@ -1446,7 +1470,6 @@ document.addEventListener('change', function (e) {
   if (ch === 'month') location.hash = monthHref(S.client.id, el.value);
   else if (ch === 'theme') { if (needOnline()) rest('PATCH', 'weeks', 'id=eq.' + el.dataset.id, { theme: el.value.trim() || null }).then(function () { el.defaultValue = el.value; toast(T('saved')); }).catch(fail); }
   else if (ch === 'upload') uploadMedia(Array.prototype.slice.call(el.files));
-  else if (ch === 'pickfile') { var n = $('#pickname'); if (n) n.textContent = el.files[0] ? el.files[0].name : ''; }
   else if (ch === 'logo') uploadLogo(el.dataset.id, el.files[0]);
 });
 document.addEventListener('submit', function (e) {
@@ -1506,7 +1529,7 @@ document.addEventListener('submit', function (e) {
     }).catch(fail).then(done);
   } else if (kind === 'user') {
     var ub = { name: fd.get('name').trim() || null, client_id: fd.get('client_id') || null };
-    if (fd.get('role')) ub.role = fd.get('role');
+    if (fd.get('member_kind')) ub.member_kind = fd.get('member_kind');
     rest('PATCH', 'profiles', 'id=eq.' + f.dataset.id, ub).then(function () { toast(T('saved')); return showUsers('redraw'); }).catch(fail).then(done);
   }
 });
@@ -1517,12 +1540,10 @@ function approvePost() {
     .then(function () { return patchPost(p.id, { status: 'approved' }); }).then(function () { toast(T('status_approved')); return afterReview(p); }).catch(fail);
 }
 function sendFeedback(p) {
-  var f = $('#fb form'), text = f.elements.text.value.trim(), inp = f.elements.file, file = inp.files[0];
-  if (!text && !file) return Promise.resolve(false);
-  var mid = f.elements.media_id ? f.elements.media_id.value || null : null;
-  return (file ? uploadOne(p, file, $('#cprog')).then(function (m) { return m.id; }) : Promise.resolve(mid))
-    .then(function (attId) { return rest('POST', 'comments', '', { post_id: p.id, client_id: p.client_id, text: text || T('attached'), media_id: attId || null }); })
-    .then(function () { f.elements.text.value = ''; inp.value = ''; return true; });
+  var f = $('#fb form'), text = f.elements.text.value.trim();
+  if (!text) return Promise.resolve(false);
+  return rest('POST', 'comments', '', { post_id: p.id, client_id: p.client_id, text: text, media_id: f.elements.media_id && f.elements.media_id.value || null })
+    .then(function () { f.elements.text.value = ''; return true; });
 }
 function afterReview(p) {
   if (isAdmin()) return reloadPlan(p.id);
@@ -1566,20 +1587,21 @@ function uploadMedia(files) {
   files.forEach(function (f) { chain = chain.then(function () { return uploadOne(p, f, prog); }); });
   chain.then(function () { toast(T('saved')); return reloadPlan(p.id); }).catch(function (e) { if (prog) prog.innerHTML = ''; fail(e); });
 }
-function moveMedia(mid, dir) {
-  var p = curPost(); if (!needOnline()) return;
-  var list = (p.media || []).filter(function (m) { return !m.from_client; });
-  var i = list.map(function (m) { return m.id; }).indexOf(mid), j = i + dir;
-  if (i < 0 || j < 0 || j >= list.length) return;
-  var sa = j, sb = i;
-  Promise.all(list.map(function (m, k) {
-    var want = k === i ? sa : k === j ? sb : k;
-    return m.sort === want ? null : rest('PATCH', 'media', 'id=eq.' + m.id, { sort: want });
-  })).then(function () { return reloadPlan(p.id); }).catch(fail);
+// to: -1 or 1 moves one step, 'cover' makes it the first picture
+function moveMedia(mid, to) {
+  var p = curPost(); if (!p || S.ordering || !needOnline()) return;
+  var ids = (p.media || []).filter(function (m) { return !m.from_client; }).map(function (m) { return m.id; });
+  var i = ids.indexOf(mid), j = to === 'cover' ? 0 : i + to;
+  if (i < 0 || j < 0 || j >= ids.length || i === j) return;
+  ids.splice(j, 0, ids.splice(i, 1)[0]);
+  S.ordering = true; $$('.mstrip button').forEach(function (b) { b.disabled = true; });
+  rest('POST', 'rpc/reorder_media', '', { p_post: p.id, p_ids: ids })
+    .then(function () { S.moved = { id: mid, to: to }; if (to === 'cover') toast(T('saved')); }, fail)
+    .then(function () { S.ordering = false; return reloadPlan(p.id); });
 }
 function deleteMedia(mid, el) {
   var p = curPost(); if (!needOnline()) return;
-  if (el.dataset.armed !== '1') { el.dataset.armed = '1'; el.textContent = '?'; el.style.background = 'var(--ruby-tint)'; return; }
+  if (el.dataset.armed !== '1') { el.dataset.armed = '1'; el.textContent = T('sureRemove'); el.style.background = 'var(--ruby-tint)'; return; }
   var m = (p.media || []).filter(function (x) { return x.id === mid; })[0];
   rest('DELETE', 'media', 'id=eq.' + mid).then(function () { removeFiles([m.path, m.thumb_path]); return reloadPlan(p.id); }).catch(fail);
 }
